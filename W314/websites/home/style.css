@@ -1,0 +1,101 @@
+body {
+							font-family: Arial, sans-serif;
+							background: #0f1117;
+							color: #ffffff;
+							margin: 0;
+
+							display: flex;
+							justify-content: center;
+							align-items: center;
+							min-height: 100vh;
+							text-align: center;
+						}
+
+						.home-container {
+							width: 100%;
+							max-width: 1000px;
+
+							display: flex;
+							flex-direction: column;
+							align-items: center;
+						}
+
+						.home-header {
+							display: flex;
+							flex-direction: column;
+							align-items: center;
+						}
+
+						.home-title {
+							font-size: 42px;
+							font-weight: bold;
+							margin-bottom: 10px;
+						}
+
+						.home-subtitle {
+							color: #9ca3af;
+							margin-bottom: 40px;
+							font-size: 16px;
+						}
+
+						.page-grid {
+							display: grid;
+							grid-template-columns: repeat(auto-fit, 180px);
+							gap: 18px;
+
+							width: 100%;
+							justify-content: center;
+						}
+
+						.page-card {
+							background: #1a1d27;
+							border: 1px solid #2a2f3d;
+							border-radius: 14px;
+							padding: 20px;
+							cursor: pointer;
+							transition:
+								transform 0.15s ease,
+								background 0.15s ease,
+								border-color 0.15s ease;
+							text-align: center;
+						}
+
+						.page-card:hover {
+							background: #232838;
+							border-color: #4b5563;
+							transform: translateY(-2px);
+						}
+
+						.page-icon {
+							width: 58px;
+							height: 58px;
+							margin: 0 auto 14px auto;
+							border-radius: 12px;
+
+							background: #1f2937; /* fallback background instead of gradient */
+							display: flex;
+							align-items: center;
+							justify-content: center;
+
+							box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+							overflow: hidden; /* important for images */
+						}
+
+						.page-icon img {
+							width: 100%;
+							height: 100%;
+							object-fit: contain; /* keeps logo from stretching */
+							padding: 10px; /* optional breathing room */
+						}
+
+						.page-name {
+							font-size: 17px;
+							font-weight: bold;
+							margin-bottom: 6px;
+						}
+
+						.page-url {
+							font-size: 13px;
+							color: #9ca3af;
+							word-break: break-word;
+						}

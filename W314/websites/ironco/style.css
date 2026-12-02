@@ -1,0 +1,76 @@
+body {
+							font-family: Arial, sans-serif;
+							background-color: #0f0f12;
+							background-image:
+								linear-gradient(rgba(0,0,0,0.75), rgba(0,0,0,0.75)),
+								url("images/iron_block.png");
+							background-repeat: repeat;
+							background-size: 64px 64px;
+							color: #e6e6e6;
+							margin: 0;
+							padding: 0;
+							overflow-x: hidden;
+						}
+
+						header {
+							background: #1c1c22;
+							padding: 20px;
+							border-bottom: 2px solid #333;
+							text-align: center;
+
+							width: 125%;
+							box-sizing: border-box;
+						}
+
+						.headercontainer {
+							width: 90%;
+							text-align: center;
+						}
+						
+						header h1 {
+							margin: 0;
+							font-size: 28px;
+							color: #f2b705;
+							text-align: center;
+						}
+
+						header p {
+							margin: 5px 0 0;
+							color: #aaa;
+						}
+
+						.container {
+							padding: 20px;
+							max-width: 900px;
+							margin: auto;
+						}
+
+						.card {
+							background: #1a1a1f;
+							padding: 15px;
+							margin-bottom: 15px;
+							border-left: 4px solid #f2b705;
+						}
+
+						.card h2 {
+							margin-top: 0;
+							color: #fff;
+						}
+
+						.tag {
+							display: inline-block;
+							background: #333;
+							padding: 3px 8px;
+							font-size: 12px;
+							margin-right: 5px;
+							border-radius: 4px;
+							color: #bbb;
+						}
+
+						footer {
+							text-align: center;
+							padding: 20px;
+							color: #666;
+							border-top: 1px solid #222;
+							margin-top: 20px;
+						}
