@@ -3,7 +3,6 @@ import { openMinesweeper } from "./games.js";
 import { openTetris } from "./games.js";
 import { startGlitchScreen } from "./games.js";
 import { settings } from "./settings.js"; //need to make it load the cached settings
-import { mail } from "./mail.js";
 import { pages } from "./pages.js";
 
 (function () {
@@ -1040,41 +1039,33 @@ import { pages } from "./pages.js";
 
 			const scale = win.dataset.maximized === "1" ? 1 : 0.9;
 
-			let html = pages[pageKey] || pages["404"];
-
-			if (pageKey === "mail") {
-				html = mail.html;
-			}
-
 			const iframe = document.createElement("iframe");
 
 			iframe.style.width = "100%";
 			iframe.style.height = "100%";
 			iframe.style.border = "none";
 
-			iframe.srcdoc = `
-				<!DOCTYPE html>
-				<html>
-					<head>
-						<style>
-							html, body {
-								margin: 0;
-								padding: 0;
-								width: 100%;
-								height: 100%;
-							}
+			iframe.src = pages[pageKey] || pages["404"];
 
-							body {
-								transform-origin: top left;
-								transform: scale(${scale});
-							}
-						</style>
-					</head>
-					<body>
-						${html}
-					</body>
-				</html>
-			`;
+			iframe.addEventListener("load", () => {
+				const pageDocument = iframe.contentDocument;
+				const pageBody = pageDocument?.body;
+				if (pageDocument && pageBody) {
+					const iframeDefaults = pageDocument.createElement("style");
+					iframeDefaults.textContent = `
+						html, body {
+							margin: 0;
+							padding: 0;
+							width: 100%;
+							height: 100%;
+						}
+					`;
+					pageDocument.head.prepend(iframeDefaults);
+
+					pageBody.style.transformOrigin = "top left";
+					pageBody.style.transform = `scale(${scale})`;
+				}
+			});
 
 			body.appendChild(iframe);
 		}
@@ -1083,7 +1074,7 @@ import { pages } from "./pages.js";
 		// LOAD
 		// -----------------------------
 		function load(page) {
-			if (!pages[page] && page !== "mail") {
+			if (!pages[page]) {
 				page = "404";
 			}
 
@@ -1146,17 +1137,6 @@ import { pages } from "./pages.js";
 
 				// replace URL so open- is "consumed"
 				window.location.hash = hash;
-			}
-
-			// -------------------------
-			// MAIL SPECIAL CASE
-			// -------------------------
-			if (hash === "mail") {
-				history = ["mail"];
-				index = 0;
-				addressBar.value = "mail";
-				render("mail");
-				return;
 			}
 
 			// -------------------------
