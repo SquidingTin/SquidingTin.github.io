@@ -36,10 +36,10 @@
 			title: "Official links:",
 			links: [
 				{ name: "Minecraft.net", url: "https://www.minecraft.net/en-us" },
-				{ name: "Merchandise", url: "https://thedailyemerald.dashery.com/" },
-				{ name: "Patreon", url: "https://www.patreon.com/cw/DailyEmerald" },
-				{ name: "Reddit", url: "https://www.reddit.com/r/TheDailyEmerald/" },
-				{ name: "Youtube", url: "https://www.youtube.com/@thedailyemeraldmc" },
+				{ name: "Merchandise", url: "" },
+				{ name: "Patreon", url: "https://www.patreon.com/cw/InsertNameHereSMP" },
+				{ name: "Reddit", url: "" },
+				{ name: "Youtube", url: "" },
 			]
 		}
 	];
@@ -187,13 +187,14 @@
 		const playBtn = win.querySelector(".mc-play-btn");
 
 		if (playBtn) {
-			playBtn.onclick = () => {
+			playBtn?.addEventListener("click", () => {
 				playBtn.textContent = "Launching...";
-
 				setTimeout(() => {
+					window.open("https://discord.gg/ZAJxUUKMVm", "_blank");
 					playBtn.textContent = "Play";
 				}, 3000);
-			};
+			});
 		}
+			
 	}
 export { openMinecraft };
