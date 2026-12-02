@@ -1,0 +1,141 @@
+body {
+								margin: 0;
+								font-family: Georgia, serif;
+								background:
+									linear-gradient(rgba(25,20,20,0.88), rgba(25,20,20,0.92)),
+									url("images/Lodestone_top_block.png");
+								background-size: cover;
+								background-attachment: fixed;
+								color: #f5e9e9;
+								overflow-x: hidden;
+							}
+
+							header {
+								width:112%;
+								background:
+									linear-gradient(rgba(120,30,50,0.85), rgba(70,15,25,0.92));
+								padding: 70px 30px;
+								text-align: center;
+								border-bottom: 8px solid #d97b9a;
+								box-shadow: 0 0 25px rgba(0,0,0,0.5);
+							}
+
+							header h1 {
+								margin: 0;
+								font-size: 54px;
+								letter-spacing: 3px;
+								color: #fff;
+								text-shadow: 3px 3px 6px rgba(0,0,0,0.5);
+							}
+
+							header p {
+								margin-top: 15px;
+								font-size: 18px;
+								color: #f3cfd8;
+							}
+
+							nav {
+								background: #3f1721;
+								padding: 14px;
+								text-align: center;
+								border-bottom: 3px solid #d97b9a;
+							}
+
+							nav a {
+								color: #ffd6df;
+								text-decoration: none;
+								margin: 0 18px;
+								font-size: 15px;
+								font-weight: bold;
+								transition: 0.2s;
+							}
+
+							nav a:hover {
+								color: white;
+								text-shadow: 0 0 10px pink;
+							}
+
+							.container {
+								max-width: 1100px;
+								margin: auto;
+								padding: 40px 20px;
+							}
+
+							.section {
+								background: rgba(40,25,25,0.88);
+								border: 2px solid #a84865;
+								margin-bottom: 30px;
+								padding: 30px;
+								border-radius: 10px;
+								box-shadow: 0 0 20px rgba(0,0,0,0.35);
+							}
+
+							.section h2 {
+								margin-top: 0;
+								font-size: 30px;
+								color: #ffb8ca;
+								border-bottom: 2px solid #a84865;
+								padding-bottom: 10px;
+							}
+
+							.article {
+								margin-bottom: 24px;
+								padding-left: 18px;
+								border-left: 4px solid #d97b9a;
+							}
+
+							.article h3 {
+								margin-bottom: 8px;
+								color: #ffd6df;
+							}
+
+							.article p {
+								line-height: 1.7;
+								color: #f1e6e6;
+							}
+
+							.footer {
+								text-align: center;
+								padding: 30px;
+								background: #2a1016;
+								border-top: 5px solid #d97b9a;
+								color: #caa;
+								font-size: 14px;
+								width:112%;
+							}
+
+							.banner {
+								background: rgba(255,192,203,0.08);
+								border: 1px solid rgba(255,192,203,0.3);
+								padding: 18px;
+								margin-bottom: 30px;
+								border-radius: 8px;
+								text-align: center;
+								font-size: 18px;
+								color: #ffe5ec;
+							}
+
+							.tag {
+								display: inline-block;
+								background: #7b2942;
+								padding: 6px 12px;
+								border-radius: 4px;
+								margin: 4px;
+								font-size: 13px;
+								border: 1px solid #d97b9a;
+							}
+
+							@media (max-width: 700px) {
+								header h1 {
+									font-size: 38px;
+								}
+
+								.section {
+									padding: 20px;
+								}
+
+								nav a {
+									display: inline-block;
+									margin: 6px 10px;
+								}
+							}
