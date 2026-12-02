@@ -1,0 +1,1188 @@
+body {
+        margin: 0;
+        font-family: "Courier New", monospace;
+        background: #3b2f2f;
+        color: white;
+        background-image: linear-gradient(rgba(0,0,0,0.35), rgba(0,0,0,0.35)), url("images/Ender_Chest_top_block.png");
+        background-size: 64px 64px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        overflow: hidden;
+    }
+
+    .mailbox {
+        width: 90vw;
+        height: 80vh;
+        background: rgba(0,0,0,0.6);
+        border: 4px solid #2e7d32;
+        display: flex;
+        overflow: hidden;
+        align-items: stretch;
+    }
+
+    input[type="radio"] {
+        display: none;
+    }
+
+    .categories {
+        width: 180px;
+        border-right: 3px solid #1b5e20;
+        background: rgba(0,0,0,0.3);
+        display: flex;
+        flex-direction: column;
+        overflow-y: auto;
+        height: 100%;
+    }
+
+    .categories label {
+        padding: 15px;
+        cursor: pointer;
+        border-bottom: 1px solid #2e7d32;
+    }
+
+    .categories label:hover {
+        background: rgba(46,125,50,0.4);
+    }
+
+    .categories label.sub-label {
+        padding: 5px !important;
+        padding-left: 10px;
+        font-size: 13px;
+    }
+
+    .inbox {
+        width: 300px;
+        border-right: 3px solid #1b5e20;
+        overflow-y: auto;
+    }
+
+    .mail {
+        display: block;
+        padding: 15px;
+        cursor: pointer;
+        border-bottom: 1px solid #2e7d32;
+        background: rgba(0,0,0,0.15);
+    }
+
+    .mail:hover {
+        background: rgba(46,125,50,0.4);
+    }
+
+    .mail-title { font-weight: bold; }
+    .mail-sub { color: #ccc; font-size: 14px; }
+
+    .viewer {
+        flex: 1;
+        padding: 20px;
+        overflow-y: auto;
+    }
+
+    .viewer-panel { display: none; }
+
+    h2 { color: #ff5555; margin-top: 0; }
+
+    .mail.spam { font-style: italic; }
+    .mail.trash { opacity: 0.6; font-style: italic; }
+
+    #none:checked ~ .viewer .default { display: block; }
+    .mail-images {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        align-items: flex-start;
+    }
+
+    /* SIDE LAYOUT (left/right image positioning) */
+    .mail-layout.side {
+        display: flex;
+        gap: 20px;
+        align-items: flex-start;
+    }
+
+    /* IMAGE CONTAINERS */
+    .mail-images.left,
+    .mail-images.right {
+        width: 35%;
+        flex-shrink: 0;
+    }
+
+    .mail-images.left img,
+    .mail-images.right img {
+        width: 100%;
+        height: auto;
+        object-fit: cover;
+    }
+
+    /* TOP / BOTTOM SPACING */
+    .mail-images.top {
+        margin-bottom: 15px;
+    }
+
+    .mail-images.bottom {
+        margin-top: 15px;
+    }
+
+    /* IMAGE STYLING */
+    .mail-images img {
+        display: block;
+        max-width: 100%;
+        height: auto;
+        margin-bottom: 10px;
+    }
+
+    /* CONTENT AREA */
+    .mail-content {
+        flex: 1;
+        min-width: 0;
+    }
+
+
+    #m1:checked ~ .viewer .m1 {
+        display: block;
+    }
+
+
+    #m2:checked ~ .viewer .m2 {
+        display: block;
+    }
+
+
+    #m3:checked ~ .viewer .m3 {
+        display: block;
+    }
+
+
+    #m4:checked ~ .viewer .m4 {
+        display: block;
+    }
+
+
+    #m5:checked ~ .viewer .m5 {
+        display: block;
+    }
+
+
+    #m6:checked ~ .viewer .m6 {
+        display: block;
+    }
+
+
+    #m7:checked ~ .viewer .m7 {
+        display: block;
+    }
+
+
+    #m8:checked ~ .viewer .m8 {
+        display: block;
+    }
+
+
+    #m9:checked ~ .viewer .m9 {
+        display: block;
+    }
+
+
+    #m10:checked ~ .viewer .m10 {
+        display: block;
+    }
+
+
+    #m11:checked ~ .viewer .m11 {
+        display: block;
+    }
+
+
+    #m12:checked ~ .viewer .m12 {
+        display: block;
+    }
+
+
+    #m13:checked ~ .viewer .m13 {
+        display: block;
+    }
+
+
+    #m14:checked ~ .viewer .m14 {
+        display: block;
+    }
+
+
+    #m15:checked ~ .viewer .m15 {
+        display: block;
+    }
+
+
+    #m16:checked ~ .viewer .m16 {
+        display: block;
+    }
+
+
+    #m17:checked ~ .viewer .m17 {
+        display: block;
+    }
+
+
+    #m18:checked ~ .viewer .m18 {
+        display: block;
+    }
+
+
+    #m19:checked ~ .viewer .m19 {
+        display: block;
+    }
+
+
+    #m20:checked ~ .viewer .m20 {
+        display: block;
+    }
+
+
+    #m21:checked ~ .viewer .m21 {
+        display: block;
+    }
+
+
+    #m22:checked ~ .viewer .m22 {
+        display: block;
+    }
+
+
+    #m23:checked ~ .viewer .m23 {
+        display: block;
+    }
+
+
+    #m24:checked ~ .viewer .m24 {
+        display: block;
+    }
+
+
+    #m25:checked ~ .viewer .m25 {
+        display: block;
+    }
+
+
+    #m26:checked ~ .viewer .m26 {
+        display: block;
+    }
+
+
+    #m27:checked ~ .viewer .m27 {
+        display: block;
+    }
+
+
+    #m28:checked ~ .viewer .m28 {
+        display: block;
+    }
+
+
+    #m29:checked ~ .viewer .m29 {
+        display: block;
+    }
+
+
+    #m30:checked ~ .viewer .m30 {
+        display: block;
+    }
+
+
+    #m31:checked ~ .viewer .m31 {
+        display: block;
+    }
+
+
+    #m32:checked ~ .viewer .m32 {
+        display: block;
+    }
+
+
+    #m33:checked ~ .viewer .m33 {
+        display: block;
+    }
+
+
+    #m34:checked ~ .viewer .m34 {
+        display: block;
+    }
+
+
+    #m35:checked ~ .viewer .m35 {
+        display: block;
+    }
+
+
+    #m36:checked ~ .viewer .m36 {
+        display: block;
+    }
+
+
+    #m37:checked ~ .viewer .m37 {
+        display: block;
+    }
+
+
+    #m38:checked ~ .viewer .m38 {
+        display: block;
+    }
+
+
+    #m39:checked ~ .viewer .m39 {
+        display: block;
+    }
+
+
+    #m40:checked ~ .viewer .m40 {
+        display: block;
+    }
+
+
+    #m41:checked ~ .viewer .m41 {
+        display: block;
+    }
+
+
+    #m42:checked ~ .viewer .m42 {
+        display: block;
+    }
+
+
+    #m43:checked ~ .viewer .m43 {
+        display: block;
+    }
+
+
+    #m44:checked ~ .viewer .m44 {
+        display: block;
+    }
+
+
+    #m45:checked ~ .viewer .m45 {
+        display: block;
+    }
+
+
+    #m46:checked ~ .viewer .m46 {
+        display: block;
+    }
+
+
+    #m47:checked ~ .viewer .m47 {
+        display: block;
+    }
+
+
+    #m48:checked ~ .viewer .m48 {
+        display: block;
+    }
+
+
+    #m49:checked ~ .viewer .m49 {
+        display: block;
+    }
+
+
+    #m50:checked ~ .viewer .m50 {
+        display: block;
+    }
+
+
+    #m51:checked ~ .viewer .m51 {
+        display: block;
+    }
+
+
+    #m52:checked ~ .viewer .m52 {
+        display: block;
+    }
+
+
+    #m53:checked ~ .viewer .m53 {
+        display: block;
+    }
+
+
+    #m54:checked ~ .viewer .m54 {
+        display: block;
+    }
+
+
+    #m55:checked ~ .viewer .m55 {
+        display: block;
+    }
+
+
+    #m56:checked ~ .viewer .m56 {
+        display: block;
+    }
+
+
+    #m57:checked ~ .viewer .m57 {
+        display: block;
+    }
+
+
+    #m58:checked ~ .viewer .m58 {
+        display: block;
+    }
+
+
+    #m59:checked ~ .viewer .m59 {
+        display: block;
+    }
+
+
+    #m60:checked ~ .viewer .m60 {
+        display: block;
+    }
+
+
+    #m61:checked ~ .viewer .m61 {
+        display: block;
+    }
+
+
+    #m62:checked ~ .viewer .m62 {
+        display: block;
+    }
+
+
+    #m63:checked ~ .viewer .m63 {
+        display: block;
+    }
+
+
+    #m64:checked ~ .viewer .m64 {
+        display: block;
+    }
+
+
+    #m65:checked ~ .viewer .m65 {
+        display: block;
+    }
+
+
+    #m66:checked ~ .viewer .m66 {
+        display: block;
+    }
+
+
+    #m67:checked ~ .viewer .m67 {
+        display: block;
+    }
+
+
+    #m68:checked ~ .viewer .m68 {
+        display: block;
+    }
+
+
+    #m69:checked ~ .viewer .m69 {
+        display: block;
+    }
+
+
+    #m70:checked ~ .viewer .m70 {
+        display: block;
+    }
+
+
+    #m71:checked ~ .viewer .m71 {
+        display: block;
+    }
+
+
+    #m72:checked ~ .viewer .m72 {
+        display: block;
+    }
+
+
+    #m73:checked ~ .viewer .m73 {
+        display: block;
+    }
+
+
+    #m74:checked ~ .viewer .m74 {
+        display: block;
+    }
+
+
+    #m75:checked ~ .viewer .m75 {
+        display: block;
+    }
+
+
+    #m76:checked ~ .viewer .m76 {
+        display: block;
+    }
+
+
+    #m77:checked ~ .viewer .m77 {
+        display: block;
+    }
+
+
+    #m78:checked ~ .viewer .m78 {
+        display: block;
+    }
+
+
+    #m79:checked ~ .viewer .m79 {
+        display: block;
+    }
+
+
+    #m80:checked ~ .viewer .m80 {
+        display: block;
+    }
+
+
+    #m81:checked ~ .viewer .m81 {
+        display: block;
+    }
+
+
+    #m82:checked ~ .viewer .m82 {
+        display: block;
+    }
+
+
+    #m83:checked ~ .viewer .m83 {
+        display: block;
+    }
+
+
+    #m84:checked ~ .viewer .m84 {
+        display: block;
+    }
+
+
+    #m85:checked ~ .viewer .m85 {
+        display: block;
+    }
+
+
+    #m86:checked ~ .viewer .m86 {
+        display: block;
+    }
+
+
+    #m87:checked ~ .viewer .m87 {
+        display: block;
+    }
+
+
+    #m88:checked ~ .viewer .m88 {
+        display: block;
+    }
+
+
+    #m89:checked ~ .viewer .m89 {
+        display: block;
+    }
+
+
+    #m90:checked ~ .viewer .m90 {
+        display: block;
+    }
+
+
+    #m91:checked ~ .viewer .m91 {
+        display: block;
+    }
+
+
+    #m92:checked ~ .viewer .m92 {
+        display: block;
+    }
+
+
+    #m93:checked ~ .viewer .m93 {
+        display: block;
+    }
+
+
+    #m94:checked ~ .viewer .m94 {
+        display: block;
+    }
+
+
+    #m95:checked ~ .viewer .m95 {
+        display: block;
+    }
+
+
+    #m96:checked ~ .viewer .m96 {
+        display: block;
+    }
+
+
+    #m97:checked ~ .viewer .m97 {
+        display: block;
+    }
+
+
+    #m98:checked ~ .viewer .m98 {
+        display: block;
+    }
+
+
+    #m99:checked ~ .viewer .m99 {
+        display: block;
+    }
+
+
+    #m100:checked ~ .viewer .m100 {
+        display: block;
+    }
+
+
+    #m101:checked ~ .viewer .m101 {
+        display: block;
+    }
+
+
+    #m102:checked ~ .viewer .m102 {
+        display: block;
+    }
+
+
+    #m103:checked ~ .viewer .m103 {
+        display: block;
+    }
+
+
+    #m104:checked ~ .viewer .m104 {
+        display: block;
+    }
+
+
+    #m105:checked ~ .viewer .m105 {
+        display: block;
+    }
+
+
+    #m106:checked ~ .viewer .m106 {
+        display: block;
+    }
+
+
+    #m107:checked ~ .viewer .m107 {
+        display: block;
+    }
+
+
+    #m108:checked ~ .viewer .m108 {
+        display: block;
+    }
+
+
+    #m109:checked ~ .viewer .m109 {
+        display: block;
+    }
+
+
+    #m110:checked ~ .viewer .m110 {
+        display: block;
+    }
+
+
+    #m111:checked ~ .viewer .m111 {
+        display: block;
+    }
+
+
+    #m112:checked ~ .viewer .m112 {
+        display: block;
+    }
+
+
+    #m113:checked ~ .viewer .m113 {
+        display: block;
+    }
+
+
+    #m114:checked ~ .viewer .m114 {
+        display: block;
+    }
+
+
+    #m115:checked ~ .viewer .m115 {
+        display: block;
+    }
+
+
+    #m116:checked ~ .viewer .m116 {
+        display: block;
+    }
+
+
+    #m117:checked ~ .viewer .m117 {
+        display: block;
+    }
+
+
+    #m118:checked ~ .viewer .m118 {
+        display: block;
+    }
+
+
+    #m119:checked ~ .viewer .m119 {
+        display: block;
+    }
+
+
+    #m120:checked ~ .viewer .m120 {
+        display: block;
+    }
+
+
+    #m121:checked ~ .viewer .m121 {
+        display: block;
+    }
+
+
+    #m122:checked ~ .viewer .m122 {
+        display: block;
+    }
+
+
+    #m123:checked ~ .viewer .m123 {
+        display: block;
+    }
+
+
+    #m124:checked ~ .viewer .m124 {
+        display: block;
+    }
+
+
+    #m125:checked ~ .viewer .m125 {
+        display: block;
+    }
+
+
+    #m126:checked ~ .viewer .m126 {
+        display: block;
+    }
+
+
+    #m127:checked ~ .viewer .m127 {
+        display: block;
+    }
+
+
+    #m128:checked ~ .viewer .m128 {
+        display: block;
+    }
+
+
+    #m129:checked ~ .viewer .m129 {
+        display: block;
+    }
+
+
+    #m130:checked ~ .viewer .m130 {
+        display: block;
+    }
+
+
+    #m131:checked ~ .viewer .m131 {
+        display: block;
+    }
+
+
+    #m132:checked ~ .viewer .m132 {
+        display: block;
+    }
+
+
+    #m133:checked ~ .viewer .m133 {
+        display: block;
+    }
+
+
+    #m134:checked ~ .viewer .m134 {
+        display: block;
+    }
+
+
+    #m135:checked ~ .viewer .m135 {
+        display: block;
+    }
+
+
+    #m136:checked ~ .viewer .m136 {
+        display: block;
+    }
+
+
+    #m137:checked ~ .viewer .m137 {
+        display: block;
+    }
+
+
+    #m138:checked ~ .viewer .m138 {
+        display: block;
+    }
+
+
+    #m139:checked ~ .viewer .m139 {
+        display: block;
+    }
+
+
+    #m140:checked ~ .viewer .m140 {
+        display: block;
+    }
+
+
+    #m141:checked ~ .viewer .m141 {
+        display: block;
+    }
+
+
+    #m142:checked ~ .viewer .m142 {
+        display: block;
+    }
+
+
+    #m143:checked ~ .viewer .m143 {
+        display: block;
+    }
+
+
+    #m144:checked ~ .viewer .m144 {
+        display: block;
+    }
+
+
+    #m145:checked ~ .viewer .m145 {
+        display: block;
+    }
+
+
+    #m146:checked ~ .viewer .m146 {
+        display: block;
+    }
+
+
+    #m147:checked ~ .viewer .m147 {
+        display: block;
+    }
+
+
+    #m148:checked ~ .viewer .m148 {
+        display: block;
+    }
+
+
+    #m149:checked ~ .viewer .m149 {
+        display: block;
+    }
+
+
+    #m150:checked ~ .viewer .m150 {
+        display: block;
+    }
+
+
+    #m151:checked ~ .viewer .m151 {
+        display: block;
+    }
+
+
+    #m152:checked ~ .viewer .m152 {
+        display: block;
+    }
+
+
+    #m153:checked ~ .viewer .m153 {
+        display: block;
+    }
+
+
+    #m154:checked ~ .viewer .m154 {
+        display: block;
+    }
+
+
+    #m155:checked ~ .viewer .m155 {
+        display: block;
+    }
+
+
+    #m156:checked ~ .viewer .m156 {
+        display: block;
+    }
+
+
+    #m157:checked ~ .viewer .m157 {
+        display: block;
+    }
+
+
+    #m158:checked ~ .viewer .m158 {
+        display: block;
+    }
+
+
+    #m159:checked ~ .viewer .m159 {
+        display: block;
+    }
+
+
+    #m160:checked ~ .viewer .m160 {
+        display: block;
+    }
+
+
+    #m161:checked ~ .viewer .m161 {
+        display: block;
+    }
+
+
+    #m162:checked ~ .viewer .m162 {
+        display: block;
+    }
+
+
+    #m163:checked ~ .viewer .m163 {
+        display: block;
+    }
+
+
+    #m164:checked ~ .viewer .m164 {
+        display: block;
+    }
+
+
+    #m165:checked ~ .viewer .m165 {
+        display: block;
+    }
+
+
+    #m166:checked ~ .viewer .m166 {
+        display: block;
+    }
+
+
+    #m167:checked ~ .viewer .m167 {
+        display: block;
+    }
+
+
+    #m168:checked ~ .viewer .m168 {
+        display: block;
+    }
+
+
+    #m169:checked ~ .viewer .m169 {
+        display: block;
+    }
+
+
+    #m170:checked ~ .viewer .m170 {
+        display: block;
+    }
+
+
+    #m171:checked ~ .viewer .m171 {
+        display: block;
+    }
+
+
+    #m172:checked ~ .viewer .m172 {
+        display: block;
+    }
+
+
+    #m173:checked ~ .viewer .m173 {
+        display: block;
+    }
+
+
+    #m174:checked ~ .viewer .m174 {
+        display: block;
+    }
+
+
+    #m175:checked ~ .viewer .m175 {
+        display: block;
+    }
+
+
+    #m176:checked ~ .viewer .m176 {
+        display: block;
+    }
+
+
+    #m177:checked ~ .viewer .m177 {
+        display: block;
+    }
+
+
+    #m178:checked ~ .viewer .m178 {
+        display: block;
+    }
+
+
+    #m179:checked ~ .viewer .m179 {
+        display: block;
+    }
+
+
+    #m180:checked ~ .viewer .m180 {
+        display: block;
+    }
+
+
+    #m181:checked ~ .viewer .m181 {
+        display: block;
+    }
+
+
+    #m182:checked ~ .viewer .m182 {
+        display: block;
+    }
+
+
+    #m183:checked ~ .viewer .m183 {
+        display: block;
+    }
+
+
+    #m184:checked ~ .viewer .m184 {
+        display: block;
+    }
+
+
+    #cat-all:checked ~ .inbox .mail {
+        display: none;
+    }
+
+    #cat-all:checked ~ .inbox .mail:not(.spam):not(.trash) {
+        display: block;
+    }
+
+
+    #cat-news:checked ~ .inbox .mail {
+        display: none;
+    }
+
+    #cat-news:checked ~ .inbox .mail.news {
+        display: block;
+    }
+
+
+    #cat-updates:checked ~ .inbox .mail {
+        display: none;
+    }
+
+    #cat-updates:checked ~ .inbox .mail.updates {
+        display: block;
+    }
+
+
+    #cat-promotional:checked ~ .inbox .mail {
+        display: none;
+    }
+
+    #cat-promotional:checked ~ .inbox .mail.promotional {
+        display: block;
+    }
+
+
+    #cat-spam:checked ~ .inbox .mail {
+        display: none;
+    }
+
+    #cat-spam:checked ~ .inbox .mail.spam {
+        display: block;
+    }
+
+
+    #cat-trash:checked ~ .inbox .mail {
+        display: none;
+    }
+
+    #cat-trash:checked ~ .inbox .mail.trash {
+        display: block;
+    }
+
+
+    #sub-Icy_News:checked ~ .inbox .mail:not(.Icy_News) {
+        display: none;
+    }
+
+
+    #sub-The_Daily_Mesa:checked ~ .inbox .mail:not(.The_Daily_Mesa) {
+        display: none;
+    }
+
+
+    #sub-The_Daily_Spruce:checked ~ .inbox .mail:not(.The_Daily_Spruce) {
+        display: none;
+    }
+
+
+    #sub-International_News_Network:checked ~ .inbox .mail:not(.International_News_Network) {
+        display: none;
+    }
+
+
+    #sub-Slime_Times:checked ~ .inbox .mail:not(.Slime_Times) {
+        display: none;
+    }
+
+
+    #sub-Mushroom_Times:checked ~ .inbox .mail:not(.Mushroom_Times) {
+        display: none;
+    }
+
+
+    #sub-Cactus_News:checked ~ .inbox .mail:not(.Cactus_News) {
+        display: none;
+    }
+
+
+    #sub-Acorn:checked ~ .inbox .mail:not(.Acorn) {
+        display: none;
+    }
+
+
+    #sub-Cherry_Bomb:checked ~ .inbox .mail:not(.Cherry_Bomb) {
+        display: none;
+    }
+
+
+    #sub-Mesa_Times:checked ~ .inbox .mail:not(.Mesa_Times) {
+        display: none;
+    }
+
+
+    #sub-Murkland_Times:checked ~ .inbox .mail:not(.Murkland_Times) {
+        display: none;
+    }
+
+
+    #sub-Fatui:checked ~ .inbox .mail:not(.Fatui) {
+        display: none;
+    }
+
+
+    #sub-Glacial_Press:checked ~ .inbox .mail:not(.Glacial_Press) {
+        display: none;
+    }
+
+
+    #sub-Great_Sylven:checked ~ .inbox .mail:not(.Great_Sylven) {
+        display: none;
+    }
+
+
+    #sub-Bedrock_Chronicle:checked ~ .inbox .mail:not(.Bedrock_Chronicle) {
+        display: none;
+    }
