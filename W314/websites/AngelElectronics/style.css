@@ -1,0 +1,99 @@
+body {
+							margin: 0;
+							padding: 0;
+							background-color: #0b0f0d;
+							background-image:
+								linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.55)),
+								repeating-linear-gradient(90deg, #111 0px, #111 2px, #0b0f0d 2px, #0b0f0d 40px),
+								repeating-linear-gradient(0deg, #111 0px, #111 2px, #0b0f0d 2px, #0b0f0d 40px);
+							color: #c8ffe1;
+							font-family: "Courier New", monospace;
+							display: flex;
+							justify-content: center;
+							align-items: flex-start;
+							min-height: 100vh;
+						}
+
+						.panel {
+							margin-top: 40px;
+							width: 900px;
+							background: rgba(0, 0, 0, 0.75);
+							border: 2px solid #00ff99;
+							box-shadow: 0 0 25px rgba(0,255,153,0.15);
+						}
+
+						.header {
+							padding: 20px;
+							border-bottom: 2px solid #00ff99;
+							background: linear-gradient(90deg, rgba(0,255,153,0.15), transparent);
+						}
+
+						.header h1 {
+							margin: 0;
+							font-size: 28px;
+							color: #00ff99;
+							letter-spacing: 2px;
+						}
+
+						.header p {
+							margin: 5px 0 0 0;
+							color: #9fffd5;
+							font-size: 13px;
+						}
+
+						.grid {
+							display: grid;
+							grid-template-columns: 1fr 1fr;
+							gap: 0;
+						}
+
+						.section {
+							padding: 18px;
+							border-right: 1px solid #123;
+							border-bottom: 1px solid #123;
+						}
+
+						.section h2 {
+							margin: 0 0 10px 0;
+							font-size: 14px;
+							color: #00ff99;
+							text-transform: uppercase;
+							letter-spacing: 1px;
+						}
+
+						.node {
+							background: rgba(0,255,153,0.05);
+							border: 1px solid rgba(0,255,153,0.2);
+							padding: 8px;
+							margin: 6px 0;
+							font-size: 13px;
+						}
+
+						.tag {
+							display: inline-block;
+							padding: 2px 6px;
+							margin-right: 5px;
+							font-size: 11px;
+							color: #0b0f0d;
+							background: #00ff99;
+						}
+
+						.wire {
+							height: 2px;
+							background: linear-gradient(90deg, transparent, #00ff99, transparent);
+							margin: 10px 0;
+						}
+
+						.footer {
+							padding: 12px;
+							font-size: 11px;
+							color: #6affc2;
+							border-top: 1px solid #123;
+							text-align: center;
+						}
+
+						.status {
+							float: right;
+							color: #00ff99;
+							font-size: 12px;
+						}

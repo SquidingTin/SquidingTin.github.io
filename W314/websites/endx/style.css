@@ -1,0 +1,136 @@
+body {
+						margin: 0;
+						background-image: url("images/Sky.png");
+						background-repeat: repeat;
+						font-family: Arial, Helvetica, sans-serif;
+						color: white;
+						overflow-x: hidden;
+						overflow-x: hidden; 
+					}
+											
+											
+
+					#secret-toggle {
+						display: none;
+					}
+
+					/* ================= HEADER ================= */
+					header {
+						position: fixed;
+						top: 0;
+						width: 100%;
+						z-index: 1000;
+						display: flex;
+						justify-content: space-between;
+						padding: 20px 50px;
+						background: rgba(0,0,0,0.4);
+						backdrop-filter: blur(10px);
+						box-sizing: border-box;
+						width:112%;
+					}
+
+					.logo {
+						height: 40px;
+						width: auto;
+						filter: invert(1);
+						cursor: pointer;
+					}
+
+					/* ================= HERO ================= */
+					.hero {
+						height: 100vh;
+						display: flex;
+						align-items: flex-end;
+						padding: 80px;
+						box-sizing: border-box;
+						width:112%;
+						height:112%;
+					}
+
+					.hero1 {
+						background: url("images/world.png") center/cover no-repeat;
+					}
+
+					.hero2 {
+						background: url("images/world2.png") center/cover no-repeat;
+					}
+
+					.hero3 {
+						background: url("images/lander.png") center/cover no-repeat;
+					}
+
+					#secret-toggle:checked ~ .hero1 {
+						background-image: url("images/world_secret.png");
+					}
+
+					#secret-toggle:checked ~ .hero2 {
+						background-image: url("images/world2_secret.png");
+					}
+
+					#secret-toggle:checked ~ .hero3 {
+						background-image: url("images/lander_secret.png");
+					}
+
+					.hero h1 {
+						font-size: 55px;
+						letter-spacing: 4px;
+						max-width: 700px;
+					}
+
+					.secret-text {
+						display: none;
+					}
+
+					/* HERO TEXT */
+					#secret-toggle:checked ~ .hero .normal-text {
+						display: none;
+					}
+
+					#secret-toggle:checked ~ .hero .secret-text {
+						display: inline;
+					}
+
+					/* SECTION TEXT (THIS WAS MISSING) */
+					#secret-toggle:checked ~ .section .normal-text {
+						display: none;
+					}
+
+					#secret-toggle:checked ~ .section .secret-text {
+						display: inline;
+					}
+
+
+					/* ================= TEXT SECTIONS ================= */
+					.section {
+						padding: 120px 15%;
+					}
+
+					.section h2 {
+						font-size: 40px;
+						margin-bottom: 20px;
+					}
+
+					.section p {
+						opacity: 0.7;
+						max-width: 700px;
+						line-height: 1.6;
+					}
+
+					.split {
+						display: flex;
+						gap: 50px;
+						align-items: center;
+					}
+
+					.split img {
+						width: 25%;
+						border-radius: 3px;
+					}
+					/* ================= FOOTER ================= */
+					footer {
+						padding: 40px;
+						text-align: center;
+						opacity: 0.6;
+						border-top: 1px solid #222;
+						width:112%;
+					}
