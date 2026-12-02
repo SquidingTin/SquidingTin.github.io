@@ -1,6 +1,8 @@
 import json
 from textwrap import indent
 from collections import defaultdict
+import pyperclip
+import re
 
 MAIL_FILE = "mail.json"
 
@@ -12,6 +14,129 @@ CATEGORIES = [
     ("spam", "Spam"),
     ("trash", "Trash"),
 ]
+
+base_replacements = {
+    # Time
+    "sec": "second",
+    "secs": "seconds",
+    "min": "minute",
+    "mins": "minutes",
+    "hr": "hour",
+    "hrs": "hours",
+
+    # Numbers / abbreviations
+    "1st": "first",
+    "2nd": "second",
+    "3rd": "third",
+    "4th": "fourth",
+
+    # Contractions
+    "cant": "can't",
+    "couldnt": "couldn't",
+    "didnt": "didn't",
+    "doesnt": "doesn't",
+    "dont": "don't",
+    "hadnt": "hadn't",
+    "hasnt": "hasn't",
+    "havent": "haven't",
+    "isnt": "isn't",
+    "its": "it's",
+    "shouldnt": "shouldn't",
+    "wasnt": "wasn't",
+    "werent": "weren't",
+    "wont": "won't",
+    "wouldnt": "wouldn't",
+    "youre": "you're",
+    "im": "I'm",
+    "ive": "I've",
+    "id": "I'd",
+
+    # Common spelling mistakes
+    "teh": "the",
+    "recieve": "receive",
+    "adress": "address",
+    "seperate": "separate",
+    "occured": "occurred",
+    "truely": "truly",
+    "definately": "definitely",
+    "wich": "which",
+    "becuase": "because",
+    "enviroment": "environment",
+    "statment": "statement",
+    "mision": "mission",
+    "opertion": "operation",
+    "reprot": "report",
+    "sucess": "success",
+    "succesful": "successful",
+    "untill": "until",
+    "wierd": "weird",
+    "agian": "again",
+    "alot": "a lot",
+    "thier": "their",
+    "goverment": "government",
+    "finaly": "finally",
+    "embarass": "embarrass",
+
+    # Short forms
+    "info": "information",
+    "informtion": "information",
+    "env": "environment",
+    "stat": "status",
+    "mats": "resources",
+    "msg": "message",
+    "msgs": "messages",
+    "img": "image",
+    "imgs": "images",
+    "pic": "picture",
+    "pics": "pictures",
+    "vid": "video",
+    "vids": "videos",
+    "cfg": "configuration",
+    "configs": "configurations",
+    "repo": "repository",
+    "repos": "repositories",
+    "dev": "developer",
+    "devs": "developers",
+    "admin": "administrator",
+    "admins": "administrators",
+
+    # Misc.
+    "pls": "please",
+    "plz": "please",
+    "thx": "thanks",
+    "ty": "thank you",
+    "asap": "as soon as possible",
+}
+
+# =========================
+# HELPERS
+# =========================
+
+def apply_replacements(text):
+    for old, new in base_replacements.items():
+        text = re.sub(
+            rf"\b{re.escape(old)}\b",
+            new,
+            text,
+            flags=re.IGNORECASE
+        )
+    return text
+    
+def normalize_sub(sub):
+    return "_".join(sub.strip().split())
+
+
+# =========================
+# EXCLUDED SUBCATEGORIES
+# =========================
+
+EXCLUDED_SUBCATEGORIES = {
+    normalize_sub(x) for x in {
+        "Squid",
+        "Buckle",
+        "W 3.14 Team"
+    }
+}
 
 
 # =========================
@@ -54,11 +179,48 @@ def parse_custom_links(text):
         result.append(text[i])
         i += 1
 
-    return "".join(result)
 
+    text = "".join(result)
+
+    text = text.replace("''", '"')
+
+
+        # ~~strikethrough~~
+    text = re.sub(
+        r"~~(.*?)~~",
+        r"<s>\1</s>",
+        text,
+        flags=re.DOTALL
+    )
+
+    # Markdown headings
+    text = re.sub(
+        r"^### (.+)$",
+        r"<h3>\1</h3>",
+        text,
+        flags=re.MULTILINE
+    )
+
+    text = re.sub(
+        r"^## (.+)$",
+        r"<h2>\1</h2>",
+        text,
+        flags=re.MULTILINE
+    )
+
+    text = re.sub(
+        r"^# (.+)$",
+        r"<h1>\1</h1>",
+        text,
+        flags=re.MULTILINE
+    )
+    
+    text = text.replace("\n", "<br>")
+
+    return text
 
 # =========================
-# SUBCATEGORIES (IGNORE TRASH)
+# SUBCATEGORIES
 # =========================
 
 def extract_subcategories(mails):
@@ -66,15 +228,21 @@ def extract_subcategories(mails):
     order = []
 
     for m in mails:
-        if m.get("category") == "trash":
+        if m.get("category") in ("trash", "spam"):
             continue
 
         sub = m.get("sub")
-        if sub:
-            safe = sub.replace(" ", "_")
-            counts[safe] += 1
-            if safe not in order:
-                order.append(safe)
+        if not sub:
+            continue
+
+        safe = normalize_sub(sub)
+
+        if safe in EXCLUDED_SUBCATEGORIES:
+            continue
+
+        counts[safe] += 1
+        if safe not in order:
+            order.append(safe)
 
     return [s for s in order if counts[s] > 1]
 
@@ -90,9 +258,8 @@ def generate_category_inputs(subs):
         checked = " checked" if category == "all" else ""
         html.append(f'<input type="radio" name="category" id="cat-{category}"{checked}>')
 
-    if subs:
-        for sub in subs:
-            html.append(f'<input type="radio" name="category" id="sub-{sub}">')
+    for sub in subs:
+        html.append(f'<input type="radio" name="category" id="sub-{sub}">')
 
     return "\n".join(html)
 
@@ -105,11 +272,10 @@ def generate_category_buttons(subs):
         for c, label in CATEGORIES
     )
 
-    if subs:
-        html.extend(
-            f'<label class="sub-label" for="sub-{s}">{s.replace("_", " ")}</label>'
-            for s in subs
-        )
+    html.extend(
+        f'<label class="sub-label" for="sub-{s}">{s.replace("_", " ")}</label>'
+        for s in subs
+    )
 
     return "\n".join(html)
 
@@ -132,7 +298,12 @@ def generate_inbox(mails):
 
     for m in mails:
         cat = m.get("category", "updates")
-        sub = m.get("sub", "").replace(" ", "_")
+
+        sub_raw = apply_replacements(m.get("sub", ""))
+        sub = normalize_sub(sub_raw) if sub_raw else ""
+
+        if sub in EXCLUDED_SUBCATEGORIES:
+            sub = ""
 
         classes = cat
         if sub:
@@ -140,8 +311,8 @@ def generate_inbox(mails):
 
         blocks.append(f"""
 <label class="mail {classes}" for="{m['id']}">
-    <div class="mail-title">{m['title']}</div>
-    <div class="mail-sub">{m['sub']}</div>
+    <div class="mail-title">{apply_replacements(m['title'])}</div>
+    <div class="mail-sub">{sub_raw}</div>
 </label>
 """.strip())
 
@@ -161,32 +332,90 @@ def generate_viewer(mails):
 """.strip()]
 
     for m in mails:
-        images_html = ""
+        title = apply_replacements(m["title"])
+        viewer_title = apply_replacements(m.get("viewerTitle", title))
 
+        content = apply_replacements(m["content"].strip())
+        content = parse_custom_links(content)
+
+        images_html = ""
         if m.get("images"):
+            image_location = m.get("imageLocation", "Top").lower()
+
+            if image_location == "left":
+                image_width = "100%"
+            elif image_location == "right":
+                image_width = "100%"
+            elif image_location == "bottom":
+                image_width = "33%"
+            else:  # top
+                image_width = "33%"
+
             images_html = "\n".join(
-                f'<img src="{img}" style="width:33%; height:auto; object-fit:cover;">'
+                f'<img data-src="{img}" style="width:{image_width}; height:auto; object-fit:cover;">'
                 for img in m["images"]
             )
 
-        content = parse_custom_links(m["content"].strip())
 
-        panels.append(f"""
-<div class="viewer-panel {m['id']}">
-    <h2>{m.get("viewerTitle", m["title"])}</h2>
-
-    <div class="mail-images">
+        if images_html:
+            if image_location == "left":
+                body_html = f"""
+<div class="mail-layout side">
+    <div class="mail-images left">
         {images_html}
     </div>
-
     <div class="mail-content">
 {indent(content, "        ")}
     </div>
 </div>
+"""
+            elif image_location == "right":
+                body_html = f"""
+<div class="mail-layout side">
+    <div class="mail-content">
+{indent(content, "        ")}
+    </div>
+    <div class="mail-images right">
+        {images_html}
+    </div>
+</div>
+"""
+            elif image_location == "bottom":
+                body_html = f"""
+<div class="mail-content">
+{indent(content, "    ")}
+</div>
+
+<div class="mail-images bottom">
+    {images_html}
+</div>
+"""
+            else:  # Top (default)
+                body_html = f"""
+<div class="mail-images top">
+    {images_html}
+</div>
+
+<div class="mail-content">
+{indent(content, "    ")}
+</div>
+"""
+        else:
+            body_html = f"""
+<div class="mail-content">
+{indent(content, "    ")}
+</div>
+"""
+
+        panels.append(f"""
+<div class="viewer-panel {m['id']}">
+    <h2>{viewer_title}</h2>
+
+    {body_html}
+</div>
 """.strip())
 
     return "\n\n".join(panels)
-
 
 # =========================
 # CSS
@@ -225,7 +454,6 @@ input[type="radio"] {
     display: none;
 }
 
-/* CATEGORIES */
 .categories {
     width: 180px;
     border-right: 3px solid #1b5e20;
@@ -252,7 +480,6 @@ input[type="radio"] {
     font-size: 13px;
 }
 
-/* INBOX */
 .inbox {
     width: 300px;
     border-right: 3px solid #1b5e20;
@@ -274,7 +501,6 @@ input[type="radio"] {
 .mail-title { font-weight: bold; }
 .mail-sub { color: #ccc; font-size: 14px; }
 
-/* VIEWER */
 .viewer {
     flex: 1;
     padding: 20px;
@@ -285,13 +511,60 @@ input[type="radio"] {
 
 h2 { color: #ff5555; margin-top: 0; }
 
-/* TRASH */
-.mail.trash {
-    opacity: 0.6;
-    font-style: italic;
-}
-/* DEFAULT VIEW */
+.mail.spam { font-style: italic; }
+.mail.trash { opacity: 0.6; font-style: italic; }
+
 #none:checked ~ .viewer .default { display: block; }
+.mail-images {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: flex-start;
+}
+
+/* SIDE LAYOUT (left/right image positioning) */
+.mail-layout.side {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+}
+
+/* IMAGE CONTAINERS */
+.mail-images.left,
+.mail-images.right {
+    width: 35%;
+    flex-shrink: 0;
+}
+
+.mail-images.left img,
+.mail-images.right img {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+}
+
+/* TOP / BOTTOM SPACING */
+.mail-images.top {
+    margin-bottom: 15px;
+}
+
+.mail-images.bottom {
+    margin-top: 15px;
+}
+
+/* IMAGE STYLING */
+.mail-images img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin-bottom: 10px;
+}
+
+/* CONTENT AREA */
+.mail-content {
+    flex: 1;
+    min-width: 0;
+}
 """)
 
     for m in mails:
@@ -303,6 +576,10 @@ h2 { color: #ff5555; margin-top: 0; }
 
     css.append("""
 #cat-all:checked ~ .inbox .mail {
+    display: none;
+}
+
+#cat-all:checked ~ .inbox .mail:not(.spam):not(.trash) {
     display: block;
 }
 """)
@@ -321,9 +598,8 @@ h2 { color: #ff5555; margin-top: 0; }
 }}
 """)
 
-    if subs:
-        for sub in subs:
-            css.append(f"""
+    for sub in subs:
+        css.append(f"""
 #sub-{sub}:checked ~ .inbox .mail:not(.{sub}) {{
     display: none;
 }}
@@ -361,6 +637,25 @@ def build_html(mails):
 </div>
 
 </div>
+
+<script>
+document.querySelectorAll('input[name="mail"]').forEach(function(input) {{
+    input.addEventListener("change", function() {{
+        if (input.id === "none") return;
+
+        const panel = document.querySelector(
+            ".viewer-panel." + input.id
+        );
+
+        if (!panel) return;
+
+        panel.querySelectorAll("img[data-src]").forEach(function(img) {{
+            img.src = img.dataset.src;
+            img.removeAttribute("data-src");
+        }});
+    }});
+}});
+</script>
 """
 
 
@@ -372,7 +667,7 @@ def main():
     mails = load_mails()
     html = build_html(mails).strip()
 
-    js_output = f"""const mail = {{
+    js_output = f"""export const mail = {{
 \thtml: `
 <!DOCTYPE html>
 <html>
@@ -385,10 +680,11 @@ def main():
 `
 }};"""
 
-    with open("mail_output.js", "w", encoding="utf-8") as f:
+    with open(r"E:\Programs\Archive\Need to sort\idk\WIP\GitHub\Pages\W314\apps\mail.js", "w", encoding="utf-8") as f:
         f.write(js_output)
+    pyperclip.copy(js_output)
 
-    print(f"Generated {len(mails)} mails into mail_output.js")
+    print(f"Generated {len(mails)} mails into mail.js")
 
 
 if __name__ == "__main__":
